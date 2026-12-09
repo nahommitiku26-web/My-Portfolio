@@ -921,3 +921,51 @@ footer {
     }
 }
 
+/* DAY 20 - SCROLL REVEAL ANIMATION */
+
+/* Hidden Before Scrolling */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease,
+                transform 0.8s ease;
+}
+
+/* Visible When Scrolling */
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Scroll Progress Bar */
+
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 4px;
+    background-color: #d4af37;
+    z-index: 10000;
+}
+
+/* Mobile Adjustment */
+
+@media (max-width: 768px) {
+    .reveal {
+        transform: translateY(20px);
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
